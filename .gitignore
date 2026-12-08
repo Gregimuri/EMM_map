@@ -1,0 +1,5 @@
+__pycache__/
+data/geocode-cache.json
+data/geocode-cache.tmp
+data/source.csv
+data/geocode-misses.json

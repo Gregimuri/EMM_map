@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта ЕММ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body class="is-loading">
+  <div class="app">
+    <aside class="panel">
+      <header class="panel-head">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><span class="logo-dot"></span></div>
+          <div>
+            <p class="eyebrow">Установка ЕММ</p>
+            <h1>Карта точек</h1>
+          </div>
+        </div>
+        <div class="head-actions">
+          <span class="live" id="liveDot" title="Данные таблицы"><i></i> live</span>
+          <button class="icon-btn" id="refreshBtn" title="Обновить" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="stats" id="priorityFilters">
+        <button class="stat is-active" data-priority="all" type="button">
+          <b id="countAll">—</b>
+          <span>всего</span>
+        </button>
+        <button class="stat stat-p1" data-priority="1" type="button">
+          <b id="countP1">—</b>
+          <span>приоритет 1</span>
+        </button>
+        <button class="stat stat-p2" data-priority="2" type="button">
+          <b id="countP2">—</b>
+          <span>приоритет 2</span>
+        </button>
+        <button class="stat stat-rest" data-priority="rest" type="button">
+          <b id="countRest">—</b>
+          <span>остальные</span>
+        </button>
+      </div>
+
+      <label class="search-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input id="search" type="search" placeholder="Название, адрес, регион или номер ТТ" autocomplete="off">
+      </label>
+
+      <div class="filter-block">
+        <span class="filter-label">Есть оборудование</span>
+        <div class="filters" id="equipFilters"></div>
+      </div>
+
+      <div class="list-head">
+        <span>Точки</span>
+        <div class="list-head-actions">
+          <button class="reset-btn" id="resetFilters" type="button" hidden>Сбросить</button>
+          <span class="count-pill" id="listCount">0</span>
+        </div>
+      </div>
+      <ul class="list" id="list"></ul>
+      <footer class="panel-foot">
+        <span id="status">Загрузка точек…</span>
+        <a id="sheetLink" target="_blank" rel="noopener">Таблица</a>
+      </footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div class="map-tools">
+        <button class="tool-btn" id="fitBtn" type="button">Все точки</button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
