@@ -77,8 +77,82 @@ PLACE_KIND = {
     "снт": "СНТ",
     "нп": "поселок",
     "дп": "поселок",
+    "гп": "поселок",
+    "п/ст": "поселок",
+    "п/о": "поселок",
     "сл": "слобода",
 }
+# South, north, west, east. Padding keeps border towns, and rejects another country.
+REGION_BOXES = (
+    ("ханты-мансий", (58.3, 66.2, 58.5, 86.5)),
+    ("ямало-ненец", (62.5, 74.0, 61.5, 87.0)),
+    ("чуваш", (54.5, 56.6, 45.6, 48.7)),
+    ("кемеров", (52.0, 56.7, 84.3, 89.6)),
+    ("санкт-петербург", (59.6, 60.3, 29.3, 30.9)),
+    ("ленинградск", (58.35, 61.45, 27.3, 35.9)),
+    ("московская", (54.15, 56.95, 35.0, 40.35)),
+    ("москва г", (55.1, 56.05, 36.7, 38.05)),
+    ("нижегород", (54.35, 58.25, 41.1, 48.1)),
+    ("новгородск", (56.95, 59.55, 29.4, 36.4)),
+    ("свердлов", (56.0, 62.0, 57.2, 66.3)),
+    ("краснояр", (51.4, 78.5, 77.5, 113.5)),
+    ("краснодар", (43.3, 46.95, 36.4, 41.9)),
+    ("новосибир", (53.1, 57.3, 74.8, 85.2)),
+    ("ростовск", (45.8, 50.4, 38.1, 44.4)),
+    ("тюменск", (55.1, 60.0, 64.7, 75.3)),
+    ("воронеж", (49.4, 52.7, 38.0, 43.0)),
+    ("татарстан", (54.1, 56.9, 47.1, 54.4)),
+    ("челябин", (51.8, 56.5, 57.0, 63.5)),
+    ("тверск", (55.5, 58.7, 31.6, 38.4)),
+    ("белгород", (49.7, 51.5, 35.2, 39.4)),
+    ("ярослав", (56.7, 58.9, 37.4, 41.3)),
+    ("башкортостан", (51.4, 56.6, 53.1, 60.1)),
+    ("пермск", (56.0, 61.8, 51.6, 59.6)),
+    ("омская", (53.3, 58.7, 70.2, 76.3)),
+    ("курск", (50.8, 52.4, 33.9, 38.6)),
+    ("волгоград", (47.6, 51.4, 41.1, 47.4)),
+    ("ульянов", (52.5, 55.0, 45.7, 50.3)),
+    ("самар", (51.7, 54.8, 47.7, 52.7)),
+    ("кировск", (56.4, 61.2, 46.2, 53.9)),
+    ("брянск", (51.9, 54.1, 31.1, 35.5)),
+    ("ставрополь", (43.8, 46.3, 40.7, 45.9)),
+    ("оренбург", (50.3, 54.5, 50.4, 61.7)),
+    ("архангель", (60.6, 66.6, 36.4, 50.0)),
+    ("саратов", (50.1, 53.0, 42.4, 50.7)),
+    ("иркутск", (51.0, 64.8, 95.3, 119.2)),
+    ("калужск", (53.2, 55.4, 33.3, 37.4)),
+    ("алтайский", (50.5, 54.3, 77.8, 87.2)),
+    ("алтай респ", (49.4, 52.7, 83.4, 89.9)),
+    ("рязан", (53.2, 55.5, 38.6, 42.4)),
+    ("тульск", (52.8, 54.9, 35.8, 39.0)),
+    ("вологод", (58.3, 61.7, 34.6, 47.3)),
+    ("удмурт", (55.8, 58.7, 51.1, 54.5)),
+    ("псков", (55.5, 59.1, 27.2, 31.6)),
+    ("мурман", (65.9, 70.0, 28.3, 41.6)),
+    ("астрахан", (45.2, 48.9, 44.8, 49.3)),
+    ("тамбов", (51.5, 53.9, 40.1, 43.1)),
+    ("смолен", (53.5, 56.2, 30.6, 35.3)),
+    ("липецк", (51.7, 53.6, 37.6, 40.4)),
+    ("коми респ", (59.1, 68.6, 45.2, 66.4)),
+    ("орлов", (51.8, 53.8, 34.7, 38.1)),
+    ("владимирск", (55.0, 56.9, 37.9, 42.7)),
+    ("ивановск", (56.3, 57.7, 39.4, 43.1)),
+    ("курган", (54.2, 56.9, 61.9, 68.6)),
+    ("томск", (55.5, 61.0, 75.0, 89.6)),
+    ("карел", (60.6, 66.8, 29.4, 38.0)),
+    ("пензен", (52.5, 54.1, 42.1, 47.0)),
+    ("кабардино", (42.8, 44.1, 42.3, 44.6)),
+    ("адыге", (43.9, 45.2, 38.6, 40.9)),
+    ("костром", (57.3, 59.5, 40.5, 47.7)),
+    ("дагестан", (41.1, 44.9, 45.0, 48.9)),
+    ("марий", (55.7, 57.5, 45.5, 50.3)),
+    ("мордов", (53.5, 55.3, 42.1, 46.8)),
+    ("хакас", (51.4, 55.1, 87.8, 92.1)),
+    ("карачаево", (43.1, 44.5, 40.7, 42.7)),
+    ("осети", (42.5, 43.6, 43.3, 44.9)),
+    ("калмык", (44.7, 47.9, 43.9, 47.9)),
+    ("екатеринбург", (56.55, 57.05, 60.25, 60.95)),
+)
 REGION_SUF = {"Респ", "край", "обл", "АО"}
 GENERIC_STREET = {
     "улица",
@@ -110,6 +184,28 @@ def norm(value: str) -> str:
         .replace("–", "-")
         .replace("№", "")
     )
+
+
+def region_clause(address: str) -> str:
+    parts = [part.strip() for part in address.split(",") if part.strip()]
+    if parts and re.fullmatch(r"\d{6}", parts[0]):
+        parts = parts[1:]
+    return norm(parts[0]) if parts else ""
+
+
+def region_bbox(address: str):
+    text = region_clause(address)
+    if "алтай респ" in text or text.startswith("республика алтай"):
+        return (49.4, 52.7, 83.4, 89.9)
+    for key, box in REGION_BOXES:
+        if re.search(r"(?<![а-я])" + re.escape(key), text):
+            return box
+    return None
+
+
+def inside_bbox(lat: float, lon: float, box) -> bool:
+    south, north, west, east = box
+    return south <= lat <= north and west <= lon <= east
 
 
 def has_word(hay: str, needle: str) -> bool:
@@ -320,7 +416,8 @@ def nominatim_search(query: str) -> list[dict]:
 def classify(part: str) -> tuple[str, str]:
     raw = re.sub(r"\s+", " ", part).strip()
     base = re.sub(r"\([^)]*\)", " ", raw)
-    base = re.sub(r"\s+", " ", base).strip(" ,")
+    base = re.sub(r"\s*ж/?д\.?\s*ст\.?$", "", base, flags=re.I)
+    base = re.sub(r"\s+", " ", base).strip(" ,.")
     if not base:
         return "skip", raw
     tokens = base.split()
@@ -349,8 +446,9 @@ def classify(part: str) -> tuple[str, str]:
         return "street", base
     if first_key in STREET_ABBR and len(tokens) > 1:
         return "street", f"{STREET_ABBR[first_key]} {' '.join(tokens[1:])}".strip()
-    if last in PLACE_KIND:
-        return "place", f"{last}|{' '.join(tokens[:-1]).strip()}"
+    place_key = last if last in PLACE_KIND else last_key if last_key in PLACE_KIND else ""
+    if place_key:
+        return "place", f"{place_key}|{' '.join(tokens[:-1]).strip()}"
     if last in REGION_SUF:
         return "region", f"{last}|{' '.join(tokens[:-1]).strip()}"
     if re.search(r"республика|область|автономн", base, re.I):
@@ -432,6 +530,7 @@ def parse_address(address: str) -> dict:
         "korpus": korpus,
         "region": region,
         "extra": extras[-1] if extras else "",
+        "bbox": region_bbox(address),
     }
 
 
@@ -462,7 +561,7 @@ def build_queries(parsed: dict) -> list[str]:
     natural_alt = re.sub(r"(\d+)-го\b", r"\1", natural)
     locality_alt = re.sub(r"^им\s+", "имени ", loc, flags=re.I)
     queries = [
-        join_query(parent, loc, street, house_full),
+        join_query(parent, f"{kind} {loc}".strip() if kind else loc, street, house_full, region),
         join_query(parent, f"{kind} {loc}".strip() if kind else loc, street, house_short or house_full, region),
         join_query(loc, f"{natural} {house}".strip() if natural else "", region),
         join_query(f"{kind} {locality_alt}".strip(), house_full, region),
@@ -519,6 +618,9 @@ def street_tokens(street: str) -> list[str]:
 
 def score_hit(hit: dict, parsed: dict) -> int:
     if hit.get("lat") is None:
+        return 0
+    box = parsed.get("bbox")
+    if box and not inside_bbox(hit["lat"], hit["lon"], box):
         return 0
     blob = norm(f"{hit.get('subtitle','')} {hit.get('title','')} {hit.get('display','')}")
     if parsed["locality"] and not has_word(blob, norm(parsed["locality"])):
