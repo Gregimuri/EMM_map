@@ -352,13 +352,8 @@ h1 {
 }
 
 .leaflet-control-attribution {
-  background: rgba(18, 25, 37, 0.72) !important;
-  color: #d5dbe3 !important;
-  font-size: 11px !important;
-  border-radius: 8px 0 0 0;
+  display: none !important;
 }
-
-.leaflet-control-attribution a { color: #fff !important; }
 
 .map-tools { position: absolute; z-index: 500; top: 16px; right: 16px; }
 

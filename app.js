@@ -24,9 +24,9 @@ const state = {
   fitted: false,
 };
 
-const map = L.map("map", { zoomControl: true }).setView([55.75, 37.62], 4);
+const map = L.map("map", { zoomControl: true, attributionControl: false }).setView([55.75, 37.62], 4);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  attribution: "",
   maxZoom: 19,
 }).addTo(map);
 
